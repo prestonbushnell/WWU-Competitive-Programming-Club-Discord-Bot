@@ -61,7 +61,7 @@ class Welcome(commands.Cog):
         spam_list = get_spam_messages()
         for spam in spam_list:
             ratio = SequenceMatcher(None, message.content.lower(), spam.lower()).ratio()
-            if ratio >= 0.85:
+            if ratio >= 0.7:
                 try:
                     await message.delete()
                     await message.guild.ban(
